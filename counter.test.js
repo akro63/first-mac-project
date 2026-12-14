@@ -45,3 +45,7 @@ test("−10 вычитает десять повторно, +10 возвраща
   elements["#reset"].onclick();
   assert.equal(elements.output.value, "0");
 });
+
+test("Временная проверка блокировки PR №3", () => {
+  assert.fail("Проверка защиты main");
+});
