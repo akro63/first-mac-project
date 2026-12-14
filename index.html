@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Первый проект · akro63</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#273358,transparent 65%),#0c1020;color:#f5f7ff;font:18px system-ui}
+main{width:min(90%,500px);padding:clamp(24px,6vw,48px);background:#161d33;border:1px solid #36405b;border-radius:32px;box-shadow:0 30px 80px #0004}
+small{color:#8ef5ce;font:14px monospace;letter-spacing:2px}
+h1{font-size:clamp(28px,6vw,44px);margin:24px 0 8px;letter-spacing:-.04em}
+p{color:#b4bfdc;margin:0}
+output{display:block;text-align:center;font:bold 100px system-ui;margin:28px 0;color:#8ef5ce}
+div{display:flex;gap:12px}
+button{border:none;background:#2c3654;color:white;font:600 16px system-ui;border-radius:14px;padding:16px;cursor:pointer}
+button:first-child{flex:1;background:#8ef5ce;color:#0c2430}
+button:hover{filter:brightness(1.12)}
+button:active{transform:translateY(2px)}
+</style>
+<main>
+<small>AKRO63 / 001</small>
+<h1>Привет, мир!</h1>
+<p>Мой первый проект на Mac</p>
+<output aria-label="Количество нажатий">0</output>
+<div><button id="add">Нажми +1</button><button id="reset">Сбросить</button></div>
+</main>
+<script src="counter.js"></script>
+</html>
