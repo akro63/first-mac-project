@@ -3,10 +3,15 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-test("Прибавление, вычитание ниже нуля и сброс", () => {
-  const elements = { output: { value: "0" }, "#add": {}, "#subtract": {}, "#reset": {} };
+function createCounter() {
+  const elements = { output: { value: "0" }, "#add": {}, "#add-ten": {}, "#subtract": {}, "#reset": {} };
   const document = { querySelector: (selector) => elements[selector] };
   vm.runInNewContext(fs.readFileSync("counter.js", "utf8"), { document });
+  return elements;
+}
+
+test("Прибавление, вычитание ниже нуля и сброс", () => {
+  const elements = createCounter();
   elements["#add"].onclick();
   elements["#add"].onclick();
   assert.equal(elements.output.value, "2");
@@ -14,6 +19,17 @@ test("Прибавление, вычитание ниже нуля и сброс
     elements["#subtract"].onclick();
     assert.equal(elements.output.value, expected);
   }
+  elements["#reset"].onclick();
+  assert.equal(elements.output.value, "0");
+});
+
+test("+10 прибавляет десять при каждом нажатии, в том числе ниже нуля", () => {
+  const elements = createCounter();
+  elements["#subtract"].onclick();
+  elements["#add-ten"].onclick();
+  assert.equal(elements.output.value, "9");
+  elements["#add-ten"].onclick();
+  assert.equal(elements.output.value, "19");
   elements["#reset"].onclick();
   assert.equal(elements.output.value, "0");
 });
