@@ -17,14 +17,14 @@ button:not(#reset){flex:1;padding-inline:8px}
 #add,#add-ten{background:#8ef5ce;color:#0c2430}
 button:hover{filter:brightness(1.12)}
 button:active{transform:translateY(2px)}
-@media(max-width:440px){div{flex-wrap:wrap;gap:8px}#reset{width:100%}}
+@media(max-width:520px){div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#reset{grid-column:1/-1}}
 </style>
 <main>
 <small>AKRO63 / 001</small>
 <h1>Привет, мир!</h1>
 <p>Мой первый проект на Mac</p>
 <output aria-label="Значение счётчика">0</output>
-<div><button id="subtract" aria-label="Уменьшить на 1">−1</button><button id="add" aria-label="Увеличить на 1">+1</button><button id="add-ten" aria-label="Увеличить на 10">+10</button><button id="reset">Сбросить</button></div>
+<div><button id="subtract-ten" aria-label="Уменьшить на 10">−10</button><button id="subtract" aria-label="Уменьшить на 1">−1</button><button id="add" aria-label="Увеличить на 1">+1</button><button id="add-ten" aria-label="Увеличить на 10">+10</button><button id="reset">Сбросить</button></div>
 </main>
 <script src="counter.js"></script>
 </html>
