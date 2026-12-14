@@ -13,8 +13,7 @@ p{color:#b4bfdc;margin:0}
 output{display:block;text-align:center;font:bold 100px system-ui;margin:28px 0;color:#8ef5ce}
 div{display:flex;gap:12px}
 button{border:none;background:#2c3654;color:white;font:600 16px system-ui;border-radius:14px;padding:16px;cursor:pointer}
-button:not(#reset){flex:1;padding-inline:8px}
-#add{background:#8ef5ce;color:#0c2430}
+button:first-child{flex:1;background:#8ef5ce;color:#0c2430}
 button:hover{filter:brightness(1.12)}
 button:active{transform:translateY(2px)}
 </style>
@@ -22,8 +21,8 @@ button:active{transform:translateY(2px)}
 <small>AKRO63 / 001</small>
 <h1>Привет, мир!</h1>
 <p>Мой первый проект на Mac</p>
-<output aria-label="Значение счётчика">0</output>
-<div><button id="subtract" aria-label="Уменьшить на 1">−1</button><button id="add" aria-label="Увеличить на 1">+1</button><button id="reset">Сбросить</button></div>
+<output aria-label="Количество нажатий">0</output>
+<div><button id="add">Нажми +1</button><button id="reset">Сбросить</button></div>
 </main>
 <script src="counter.js"></script>
 </html>
